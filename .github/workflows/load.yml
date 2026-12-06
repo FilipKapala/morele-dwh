@@ -1,32 +1,30 @@
-name: Load Neon Data To BigQuery
+name: Load Neon to BigQuery
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Tryb ladowania"
+        type: choice
+        default: incremental
+        options:
+          - incremental
+          - full
 
 jobs:
   load:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Create Google credentials file
-        run: echo '${{ secrets.GOOGLE_CREDENTIALS }}' > credentials.json
-
-      - name: Run extract script
-        run: python extract_load.py
+      - run: pip install -r requirements.txt
+      - run: python extract_load.py
         env:
+          MODE: ${{ inputs.mode }}
           PG_HOST: ${{ secrets.PG_HOST }}
           PG_DATABASE: ${{ secrets.PG_DATABASE }}
           PG_USER: ${{ secrets.PG_USER }}
           PG_PASSWORD: ${{ secrets.PG_PASSWORD }}
-          GOOGLE_APPLICATION_CREDENTIALS: credentials.json
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
