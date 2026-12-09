@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: scd1_products
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: price
+        data_tests:
+          - not_null
+      - name: category_id
+        data_tests:
+          - relationships:
+              to: source('landing', 'landing_categories')
+              field: category_id
+
+  - name: scd1_customers
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: scd2_products
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+      - name: valid_from
+        data_tests:
+          - not_null
+
+  - name: scd2_products_uf
+    columns:
+      - name: current_flag
+        data_tests:
+          - accepted_values:
+              values: ['TAK', 'NIE']
