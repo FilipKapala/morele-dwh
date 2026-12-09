@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: landing
+    schema: morele_dw
+    tables:
+      - name: landing_categories
+      - name: landing_customers
+      - name: landing_products
+      - name: landing_orders
+      - name: landing_order_items
+      - name: landing_payments
