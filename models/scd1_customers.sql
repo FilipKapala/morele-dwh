@@ -1,4 +1,10 @@
-select * except (rn)
+select
+  * except (rn),
+  case city
+    when 'Wroclaw' then 'WRO'
+    when 'Warszawa' then 'WAW'
+    when 'Krakow' then 'KRK'
+  end as branch_id
 from (
   select
     *,
