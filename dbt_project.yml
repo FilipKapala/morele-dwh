@@ -1,0 +1,9 @@
+name: morele
+version: "1.0"
+config-version: 2
+profile: morele
+model-paths: ["models"]
+
+models:
+  morele:
+    +materialized: table
